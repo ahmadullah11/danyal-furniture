@@ -33,6 +33,11 @@
   --breakpoint-nav: 75rem;
 }
 
+/* One shared page gutter so full-width sections still breathe at the edges. */
+:root {
+  --gutter: clamp(1.25rem, 2.5vw, 3.5rem);
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
@@ -77,7 +82,7 @@
   .wrap {
     width: 100%;
     margin-inline: 0;
-    padding-inline: 1.25rem;
+    padding-inline: var(--gutter);
   }
 
   .btn {
@@ -197,11 +202,11 @@
   grid-auto-flow: column;
   grid-auto-columns: min(74vw, 300px);
   gap: 1rem;
-  margin-inline: -1.25rem;
-  padding: 4px 1.25rem 0.75rem;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 4px var(--gutter) 0.75rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: 1.25rem;
+  scroll-padding-inline: var(--gutter);
   scrollbar-width: none;
 }
 .shelf::-webkit-scrollbar {

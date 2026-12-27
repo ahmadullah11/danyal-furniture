@@ -38,7 +38,10 @@ export function Shop({
           : "Every piece can be priced in your size, polish and fabric. Add what you like to your list and send it to us."}
       </p>
 
-      <nav aria-label="Collections" className="-mx-5 mt-7 overflow-x-auto px-5 [scrollbar-width:none]">
+      <nav
+        aria-label="Collections"
+        className="mx-[calc(var(--gutter)*-1)] mt-7 overflow-x-auto px-[var(--gutter)] [scrollbar-width:none]"
+      >
         <ul className="flex gap-2 py-1">
           {pills.map((pill) => (
             <li key={pill.href}>

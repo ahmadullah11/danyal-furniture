@@ -1,33 +1,29 @@
 import { useEffect, useRef, useState } from "react";
-import { photos } from "../data/site";
 import { slicePolygon } from "../lib/rings";
 import { Icon } from "./Icon";
 import { HeroRings } from "./Rings";
 
 const slides = [
   {
-    src: photos.dining,
-    alt: "Long wooden dining table with chairs",
-    href: "#/shop/dining-office",
-    label: "See dining and office furniture",
-    position: "66% 50%",
-    zoom: "",
+    src: "/images/hero/hero-home.jpg",
+    alt: "Cream sofa set with mustard cushions in a warm living room",
+    href: "#/shop/home",
+    label: "See home furniture",
+    position: "64% 55%",
   },
   {
-    src: photos.bedroom,
-    alt: "Wooden double bed in a bright bedroom",
-    href: "#/shop/bedroom",
-    label: "See bedroom furniture",
-    position: "92% 50%",
-    zoom: "",
+    src: "/images/hero/hero-office.jpg",
+    alt: "Wood-panelled office with a dark executive desk and leather chair",
+    href: "#/shop/office",
+    label: "See office furniture",
+    position: "68% 50%",
   },
   {
-    src: photos.living,
-    alt: "Buttoned velvet sofa set in a living room",
-    href: "#/shop/living-room",
-    label: "See living room furniture",
-    position: "24% 50%",
-    zoom: "origin-[42%_88%] scale-[1.28]",
+    src: "/images/hero/hero-study.jpg",
+    alt: "Warm study with a wooden desk, floor lamp and upholstered chair",
+    href: "#/shop/study",
+    label: "See study furniture",
+    position: "72% 50%",
   },
 ];
 
@@ -53,7 +49,7 @@ export function HeroSlider() {
     <div
       role="region"
       aria-roledescription="carousel"
-      aria-label="Furniture by room"
+      aria-label="Furniture collections"
       className="mx-auto w-full max-w-[540px]"
       onMouseEnter={() => setHolding(true)}
       onMouseLeave={() => setHolding(false)}
@@ -86,7 +82,7 @@ export function HeroSlider() {
                 <img
                   src={slide.src}
                   alt={slide.alt}
-                  className={`h-full w-full object-cover ${slide.zoom}`}
+                  className="h-full w-full object-cover"
                   style={{ objectPosition: slide.position }}
                   fetchPriority={i === 0 ? "high" : "low"}
                   draggable={false}

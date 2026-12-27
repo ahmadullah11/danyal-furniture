@@ -11,12 +11,17 @@ export function Footer() {
         <div>
           <Logo light />
           <p className="mt-5 max-w-xs text-white/80">
-            Beds, sofas, dining sets and office furniture, made at our factory in Jhagra, Peshawar.
+            Office, home and study furniture, made at our factory in Jhagra, Peshawar.
           </p>
         </div>
         <div>
           <h2 className="mb-3 text-xl">Furniture</h2>
           <ul className="space-y-2">
+            <li>
+              <a href="#/shop/new-arrivals" className={linkClass}>
+                New Arrivals
+              </a>
+            </li>
             {categories.map((c) => (
               <li key={c.id}>
                 <a href={`#/shop/${c.id}`} className={linkClass}>

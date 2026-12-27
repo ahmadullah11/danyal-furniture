@@ -8,7 +8,7 @@ import { Logo } from "./Rings";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/shop", label: "All furniture" },
+  { href: "/shop/new-arrivals", label: "New Arrivals" },
   ...categories.map((c) => ({ href: `/shop/${c.id}`, label: c.name })),
   { href: "/about", label: "About us" },
   { href: "/contact", label: "Contact" },
@@ -58,7 +58,7 @@ export function Header({ route }: { route: Route }) {
       </p>
 
       <header className="sticky top-0 z-40 border-b border-line bg-white">
-        <div className="wrap flex min-h-[76px] items-center gap-2 nav:min-h-[84px] nav:gap-6">
+        <div className="wrap flex min-h-[76px] items-center gap-2 nav:min-h-[84px] nav:gap-3">
           <button
             type="button"
             className="icon-btn -ml-2.5 nav:hidden"
@@ -81,7 +81,7 @@ export function Header({ route }: { route: Route }) {
               menuOpen ? "block" : "hidden"
             } absolute inset-x-0 top-full max-h-[calc(100dvh-76px)] overflow-y-auto border-b border-line bg-white shadow-[0_18px_40px_rgb(10_43_38/0.14)] nav:static nav:mx-auto nav:block nav:max-h-none nav:overflow-visible nav:border-0 nav:shadow-none`}
           >
-            <ul className="wrap py-3 nav:flex nav:w-auto nav:items-center nav:gap-1 nav:py-0">
+            <ul className="wrap py-3 nav:flex nav:w-auto nav:items-center nav:gap-0.5 nav:py-0">
               {links.map((link) => {
                 const current = route.path === link.href;
                 return (
@@ -89,7 +89,7 @@ export function Header({ route }: { route: Route }) {
                     <a
                       href={`#${link.href}`}
                       aria-current={current ? "page" : undefined}
-                      className={`block rounded-full px-3.5 py-3 font-medium whitespace-nowrap transition-colors nav:py-2 ${
+                      className={`block rounded-full px-3 py-3 text-[0.95rem] font-medium whitespace-nowrap transition-colors nav:py-2 ${
                         current ? "bg-tint text-brand" : "hover:bg-tint hover:text-brand"
                       }`}
                     >

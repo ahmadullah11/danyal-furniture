@@ -1,8 +1,10 @@
 import { HeroSlider } from "../components/HeroSlider";
 import { Icon, type IconName } from "../components/Icon";
+import { InstagramFeed } from "../components/InstagramFeed";
 import { ProductCard } from "../components/ProductCard";
 import { RingField, StepRing } from "../components/Rings";
-import { categories, products, type CategoryId } from "../data/products";
+import { Testimonials } from "../components/Testimonials";
+import { categories, newArrivals, products, type CategoryId } from "../data/products";
 import { helloMessage, mapsLink, photos, site, whatsappLink } from "../data/site";
 
 const promises: { icon: IconName; title: string; text: string }[] = [
@@ -12,10 +14,10 @@ const promises: { icon: IconName; title: string; text: string }[] = [
   { icon: "whatsapp", title: "WhatsApp help", text: "Ask before you order" },
 ];
 
-const tiles: Record<CategoryId, { slug: string; bg: string }> = {
-  bedroom: { slug: "dressing-table", bg: "bg-maple" },
-  "living-room": { slug: "lounge-chair", bg: "bg-tint" },
-  "dining-office": { slug: "executive-desk", bg: "bg-rosewood" },
+const categoryArt: Record<CategoryId, { src: string; position: string }> = {
+  office: { src: "/images/categories/office.jpg", position: "object-[82%_50%]" },
+  home: { src: "/images/categories/home.jpg", position: "object-[58%_50%]" },
+  study: { src: "/images/categories/study.jpg", position: "object-[80%_50%]" },
 };
 
 const steps = [
@@ -43,8 +45,8 @@ export function Home() {
               Furniture made in&nbsp;Peshawar.
             </h1>
             <p className="mt-6 max-w-[31rem] text-[1.17rem] text-muted">
-              Beds, sofas, dining sets and office furniture from our own factory on G.T. Road, Jhagra. Pick the pieces
-              you like and ask us for a price on WhatsApp.
+              Office, home and study furniture from our own factory on G.T. Road, Jhagra. Pick the pieces you like and
+              ask us for a price on WhatsApp.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#/shop" className="btn btn-gold">
@@ -71,33 +73,58 @@ export function Home() {
         ))}
       </ul>
 
-      <section aria-label="Shop by room" className="wrap mt-12 grid gap-5 md:grid-cols-3 md:gap-6 lg:mt-14">
+      <section aria-label="Shop by category" className="wrap mt-12 grid gap-5 md:grid-cols-3 md:gap-6 lg:mt-14">
         {categories.map((c) => {
-          const product = products.find((p) => p.slug === tiles[c.id].slug)!;
+          const art = categoryArt[c.id];
           return (
             <a
               key={c.id}
               href={`#/shop/${c.id}`}
-              className={`group grid grid-cols-[1.15fr_1fr] items-center gap-3 overflow-hidden rounded-[28px] p-6 md:flex md:flex-col md:items-stretch md:gap-0 md:p-7 lg:p-8 ${tiles[c.id].bg}`}
+              className="group relative isolate block overflow-hidden rounded-[28px] bg-ink text-white"
             >
-              <div>
-                <h2 className="text-[clamp(1.45rem,2.4vw,1.95rem)]">{c.tileTitle}</h2>
-                <p className="mt-1.5 leading-snug text-ink/75 md:leading-normal">{c.summary}</p>
-                <p className="mt-3 leading-snug">
-                  <span className="link font-bold group-hover:decoration-brand">{c.cta}</span>
-                </p>
-              </div>
               <img
-                src={product.image}
+                src={art.src}
                 alt=""
                 loading="lazy"
-                width={860}
-                height={860}
-                className="aspect-square w-full scale-[1.12] md:mt-auto md:-mb-6 object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.17]"
+                width={1200}
+                height={461}
+                className={`aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.05] ${art.position}`}
               />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-transparent"
+              />
+              <span className="absolute inset-x-0 bottom-0 block p-6 lg:p-7">
+                <span className="block font-display text-[clamp(1.55rem,2.4vw,2rem)] leading-tight">{c.name}</span>
+                <span className="mt-1.5 block text-[0.97rem] leading-snug text-white/85">{c.summary}</span>
+                <span className="mt-3 inline-flex items-center gap-1.5 text-[0.97rem] font-semibold text-gold">
+                  Shop now
+                  <Icon name="arrow" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </span>
             </a>
           );
         })}
+      </section>
+
+      <section aria-labelledby="new-arrivals" className="wrap mt-16 lg:mt-20">
+        <div className="mb-5 flex items-end justify-between gap-4">
+          <div>
+            <p className="text-[0.8rem] font-bold tracking-[0.16em] text-brass uppercase">Just arrived</p>
+            <h2 id="new-arrivals" className="mt-1 text-[clamp(1.7rem,3.2vw,2.35rem)] text-brand">
+              New Arrivals
+            </h2>
+          </div>
+          <a href="#/shop/new-arrivals" className="link whitespace-nowrap">
+            View all
+            <span className="sr-only"> new arrivals</span>
+          </a>
+        </div>
+        <ul className="shelf shelf-4">
+          {newArrivals.map((p) => (
+            <ProductCard key={p.slug} product={p} />
+          ))}
+        </ul>
       </section>
 
       {categories.map((c) => (
@@ -108,12 +135,13 @@ export function Home() {
             </h2>
             <a href={`#/shop/${c.id}`} className="link whitespace-nowrap">
               View all
-              <span className="sr-only"> {c.name} furniture</span>
+              <span className="sr-only"> {c.name}</span>
             </a>
           </div>
           <ul className="shelf">
             {products
-              .filter((p) => p.category === c.id)
+              .filter((p) => p.category === c.id && !p.isNew)
+              .slice(0, 3)
               .map((p) => (
                 <ProductCard key={p.slug} product={p} />
               ))}
@@ -136,7 +164,10 @@ export function Home() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-brand text-white">
+      <Testimonials />
+      <InstagramFeed />
+
+      <section className="relative mt-20 overflow-hidden bg-brand text-white lg:mt-24">
         <RingField className="-top-1/3 -left-40 w-[900px] text-white/10" />
         <div className="wrap relative grid items-center gap-10 py-16 lg:grid-cols-2 lg:gap-16 lg:py-24">
           <div>

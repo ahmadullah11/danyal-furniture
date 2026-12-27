@@ -8,6 +8,8 @@ export const site = {
   email: "Danyalprivatelimited2017@gmail.com",
   address: "Opposite Walyat Wood, G.T. Road, Jhagra, Peshawar",
   addressLines: ["Opposite Walyat Wood", "G.T. Road, Jhagra", "Peshawar"],
+  // Replace with your Facebook/Instagram profile link when ready.
+  instagram: "https://www.instagram.com/",
 };
 
 export const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(

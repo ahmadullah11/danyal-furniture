@@ -2,29 +2,43 @@ import { ProductCard } from "../components/ProductCard";
 import { categories, findCategory, products } from "../data/products";
 import { site, whatsappLink } from "../data/site";
 
-export function Shop({ categoryId, query }: { categoryId?: string; query: string }) {
+export function Shop({
+  categoryId,
+  newArrivals,
+  query,
+}: {
+  categoryId?: string;
+  newArrivals?: boolean;
+  query: string;
+}) {
   const category = categoryId ? findCategory(categoryId) : undefined;
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
 
   const results = products.filter((p) => {
+    if (newArrivals && !p.isNew) return false;
     if (category && p.category !== category.id) return false;
     const text = `${p.name} ${p.short} ${p.description} ${findCategory(p.category)?.name}`.toLowerCase();
     return words.every((w) => text.includes(w.replace(/s$/, "")));
   });
 
-  const title = query ? `Results for “${query}”` : (category?.name ?? "All furniture");
-  const pills = [{ href: "#/shop", label: "All", on: !category && !query }].concat(
-    categories.map((c) => ({ href: `#/shop/${c.id}`, label: c.name, on: c.id === category?.id })),
-  );
+  const activeId = category?.id ?? (newArrivals ? "new-arrivals" : undefined);
+  const title = query ? `Results for “${query}”` : (category?.name ?? (newArrivals ? "New Arrivals" : "All furniture"));
+  const pills = [
+    { href: "#/shop", label: "All", on: !activeId && !query },
+    { href: "#/shop/new-arrivals", label: "New Arrivals", on: activeId === "new-arrivals" },
+    ...categories.map((c) => ({ href: `#/shop/${c.id}`, label: c.name, on: c.id === activeId })),
+  ];
 
   return (
     <div className="wrap pt-9 pb-20 lg:pt-12">
       <h1 className="text-[clamp(2.2rem,5vw,3.3rem)] text-brand">{title}</h1>
       <p className="mt-3 max-w-xl text-[1.1rem] text-muted">
-        Every piece can be priced in your size, polish and fabric. Add what you like to your list and send it to us.
+        {newArrivals
+          ? "The latest pieces added to our collection. Every one can be made in your size, wood and fabric."
+          : "Every piece can be priced in your size, polish and fabric. Add what you like to your list and send it to us."}
       </p>
 
-      <nav aria-label="Rooms" className="-mx-5 mt-7 overflow-x-auto px-5 [scrollbar-width:none]">
+      <nav aria-label="Collections" className="-mx-5 mt-7 overflow-x-auto px-5 [scrollbar-width:none]">
         <ul className="flex gap-2 py-1">
           {pills.map((pill) => (
             <li key={pill.href}>

@@ -18,6 +18,11 @@ function resolve({ parts, query }: Route) {
 
   if (!section) return { title: "", page: <Home /> };
 
+  if (section === "shop" && id === "new-arrivals") {
+    const q = query.get("q")?.trim() ?? "";
+    return { title: "New Arrivals", page: <Shop newArrivals query={q} /> };
+  }
+
   if (section === "shop" && (!id || findCategory(id))) {
     const q = query.get("q")?.trim() ?? "";
     return {

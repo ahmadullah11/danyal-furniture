@@ -81,7 +81,7 @@ export function Header({ route }: { route: Route }) {
               menuOpen ? "block" : "hidden"
             } absolute inset-x-0 top-full max-h-[calc(100dvh-76px)] overflow-y-auto border-b border-line bg-white shadow-[0_18px_40px_rgb(10_43_38/0.14)] nav:static nav:mx-auto nav:block nav:max-h-none nav:overflow-visible nav:border-0 nav:shadow-none`}
           >
-            <ul className="wrap py-3 nav:flex nav:w-auto nav:items-center nav:gap-0.5 nav:py-0">
+            <ul className="wrap py-3 nav:flex nav:w-auto nav:items-center nav:gap-0.5 nav:px-0 nav:py-0">
               {links.map((link) => {
                 const current = route.path === link.href;
                 return (
